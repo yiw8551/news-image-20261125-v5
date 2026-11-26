@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Entry program for the make.fun bounty
+"""News-image entry for the make.fun bounty
 "Sum up 25 November's world news in one image".
 
-The image is pre-rendered and shipped beside this file as entry.png.
-This program only copies that file to the output location the bounty
-names, so it runs under standard-library-only Python with no other
-dependencies and no rendering at grade time.
+The finished image is pre-rendered and shipped next to this file as
+entry.png. At grade time this program simply copies that file to the
+output location the bounty names, using only the standard library, so
+it needs no rendering step and no third-party packages.
 
-Output location, in order:
-  1. the first command-line argument, if given
-     (a directory means <dir>/output; a file path is used as-is)
+Where the copy goes, in order:
+  1. the first command-line argument, if one is given
+     (a directory becomes <dir>/output; a file path is used as-is)
   2. $MAKEFUN_OUTPUT_DIR/output
   3. /output
   4. ./output
@@ -36,6 +36,10 @@ def resolve_output():
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     source = os.path.join(here, "entry.png")
+    if not os.path.isfile(source):
+        print("error: entry.png is missing next to main.py; "
+              "nothing to copy", file=sys.stderr)
+        sys.exit(1)
     dest = resolve_output()
     parent = os.path.dirname(dest)
     if parent:
